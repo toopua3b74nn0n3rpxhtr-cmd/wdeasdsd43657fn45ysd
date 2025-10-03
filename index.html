@@ -1,0 +1,285 @@
+<!-----@fstsygantenk---->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>microsoft.com</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        background-color: #ffffff;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        color: #1a1a1a;
+    }
+
+    .container {
+        max-width: 660px;
+        width: 100%;
+        text-align: left;
+    }
+
+    .site-header {
+        font-size: 36px;
+        font-weight: 400;
+        color: #323130;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+    }
+
+    .verify-text {
+        font-size: 20px;
+        color: #323130;
+        margin-bottom: 35px;
+        font-weight: 400;
+    }
+
+    .captcha-container {
+        background-color: #ffffff;
+        border: 1px solid #d2d0ce;
+        border-radius: 4px;
+        padding: 12px 16px;
+        margin-bottom: 40px;
+        display: flex;
+        align-items: center;
+        position: relative; /* Needed for absolute positioning */
+        min-height: 62px;
+        width: 340px;
+    }
+
+    .checkbox-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        max-width: calc(100% - 100px); /* Prevent overlap with logo */
+    }
+
+    .custom-checkbox {
+        width: 24px;
+        height: 24px;
+        border: 2px solid #8a8886;
+        border-radius: 2px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        background-color: #ffffff;
+    }
+
+    .custom-checkbox:hover {
+        border-color: #605e5c;
+    }
+
+    .custom-checkbox.checked {
+        background-color: #0078d4;
+        border-color: #0078d4;
+    }
+
+    .custom-checkbox.checked::after {
+        content: '';
+        width: 6px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        display: block;
+    }
+
+    .checkbox-label {
+        font-size: 16px;
+        color: #323130;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .cloudflare-badge {
+		position: absolute;
+		right: 16px;
+		top: 40%;
+		transform: translateY(-50%);
+		display: flex;
+		flex-direction: column;
+		/* Remove gap property completely */
+	}
+
+	.cloudflare-logo {
+		width: 80px;
+		height: 50px;
+		background-image: url('https://download.logo.wine/logo/Cloudflare/Cloudflare-Logo.wine.png');
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-position: center;
+		margin-bottom: -3px; /* Reduced from default gap */
+	}
+
+	.privacy-terms {
+		display: flex;
+		gap: 8px;
+		font-size: 10px;
+		color: #8a8886;
+		margin-top: -5px; /* Remove any default margin */
+	}
+
+    .privacy-terms a {
+        color: #8a8886;
+        text-decoration: none;
+    }
+
+    .privacy-terms a:hover {
+        text-decoration: underline;
+    }
+
+    .security-text {
+        font-size: 18px;
+        color: #323130;
+        margin-bottom: 35px;
+        line-height: 1.4;
+    }
+
+    .info-box {
+        background-color: #f3f2f1;
+        border-left: 3px solid #0078d4;
+        padding: 16px 20px;
+        border-radius: 2px;
+    }
+
+    .info-box p {
+        font-size: 14px;
+        color: #323130;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+        .site-header {
+            font-size: 28px;
+        }
+
+        .verify-text {
+            font-size: 18px;
+        }
+
+        .security-text {
+            font-size: 16px;
+        }
+
+        .captcha-container {
+            padding: 12px 16px;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .cloudflare-logo {
+            width: 70px;
+            height: 44px; /* Maintain aspect ratio */
+        }
+        
+        .cloudflare-badge {
+            right: 12px;
+        }
+    }
+
+    /* Loading spinner animation */
+    .spinner {
+        display: none;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #f3f3f3;
+        border-top: 2px solid #0078d4;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .captcha-container.checking .spinner {
+        display: block;
+    }
+
+    .captcha-container.checking .cloudflare-badge {
+        opacity: 0.5;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="site-header">microsoft.com</h1>
+        
+        <p class="verify-text">Verify you are human by completing the action below.</p>
+        
+        <div class="captcha-container" id="captchaContainer">
+            <div class="checkbox-wrapper">
+                <div class="custom-checkbox" id="verifyCheckbox"></div>
+                <label class="checkbox-label" for="verifyCheckbox">Verify you are human</label>
+            </div>
+            <div class="cloudflare-badge">
+                <div class="cloudflare-logo"></div>
+                <div class="privacy-terms">
+                    <a href="#">Privacy</a>
+                    <span>•</span>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+            <div class="spinner"></div>
+        </div>
+        
+        <p class="security-text">microsoft.com needs to review the security of your connection before proceeding.</p>
+        
+        <div class="info-box">
+            <p>Did you know companies are using machine learning to help identify and protect against bot traffic?</p>
+        </div>
+    </div>
+
+    <script>
+        // Checkbox functionality
+        const checkbox = document.getElementById('verifyCheckbox');
+        const captchaContainer = document.getElementById('captchaContainer');
+        const checkboxWrapper = checkbox.parentElement;
+        
+        function handleVerification() {
+            if (!checkbox.classList.contains('checked')) {
+                // Start verification
+                checkbox.classList.add('checked');
+                captchaContainer.classList.add('checking');
+                
+                // Simulate verification process
+                setTimeout(() => {
+                    captchaContainer.classList.remove('checking');
+                    // Redirect to Google after verification
+                    window.location.href = "https://o2o.to/i/wtEZVb";
+                }, 1000); // Reduced timeout for faster redirect
+            }
+        }
+        
+        checkbox.addEventListener('click', handleVerification);
+        checkboxWrapper.addEventListener('click', function(e) {
+            if (e.target !== checkbox) {
+                handleVerification();
+            }
+        });
+        
+        // Prevent text selection on double-click
+        checkboxWrapper.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
